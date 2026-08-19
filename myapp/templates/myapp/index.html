@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Database Search</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+        }
+        .search-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+            width: 450px;
+            text-align: center;
+        }
+        input[type="text"] {
+            width: 70%;
+            padding: 10px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px 15px;
+            font-size: 14px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover { background-color: #0056b3; }
+        .result-box { margin-top: 20px; text-align: left; }
+        .success { color: #28a745; font-weight: bold; }
+        .not-found { color: #dc3545; font-weight: bold; }
+        .game-item {
+            background: #e9ecef;
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin-top: 5px;
+        }
+        .badge {
+            background: #6c757d;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+            float: right;
+        }
+    </style>
+</head>
+<body>
+
+<div class="search-container">
+    <h2>🎮 Game Search</h2>
+    
+    <form method="GET" action="{% url 'home' %}">
+        <input type="text" name="q" placeholder="Enter game name..." value="{{ query }}" required>
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="result-box">
+        {% if searched %}
+            {% if results %}
+                <p class="success">✓ Game exists in database:</p>
+                {% for game in results %}
+                    <div class="game-item">
+                        <strong>{{ game.title }}</strong>
+                        <span class="badge">{{ game.game_type.name }}</span>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="not-found">✗ No game found matching "{{ query }}".</p>
+            {% endif %}
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
